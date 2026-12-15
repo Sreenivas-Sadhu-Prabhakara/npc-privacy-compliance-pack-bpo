@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'; connect-src 'self'">
+<meta name="robots" content="noindex, nofollow">
+<title>NPC Privacy Compliance Pack for BPO · Open MSME</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> NPC Privacy Pack <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <span class="tag" id="data-file" title="Where your pack is stored"></span>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">BPO &amp; outsourcing · Philippines</p>
+    <h1>NPC privacy compliance pack for a small BPO</h1>
+    <p class="lede">Your records of processing, the registration triage, the DPO appointment pack, and an append-only breach register with the 72-hour clock running on it. Everything stays in one file on this machine.</p>
+    <div class="who">
+      <span class="pill">Micro and small BPOs and VA agencies</span>
+      <span class="pill reg">RA 10173 · IRR Rule IX s. 38 · NPC Circulars 16-03, 2022-04, 2023-06</span>
+      <span class="pill warn">A record-keeping aid — not legal advice</span>
+    </div>
+  </section>
+
+  <p class="disclaimer">
+    <strong>This tool is a record-keeping and preparation aid, not legal advice.</strong>
+    It does not make anyone compliant, certified or registered. It files nothing with the National
+    Privacy Commission, notifies nobody, and is connected to no government system. It knows only
+    what you type into it. Confirm every citation, threshold and deadline with the Commission and
+    with counsel before you act on anything here.
+  </p>
+
+  <nav class="tabs seg" aria-label="Sections">
+    <button type="button" data-tab="stand" aria-pressed="true">Where we stand</button>
+    <button type="button" data-tab="registration" aria-pressed="false">Registration</button>
+    <button type="button" data-tab="records" aria-pressed="false">Records of processing</button>
+    <button type="button" data-tab="activity" aria-pressed="false">Add or edit an activity</button>
+    <button type="button" data-tab="dpo" aria-pressed="false">DPO pack</button>
+    <button type="button" data-tab="manual" aria-pressed="false">Privacy manual</button>
+    <button type="button" data-tab="breach" aria-pressed="false">Breach runbook</button>
+    <button type="button" data-tab="data" aria-pressed="false">Data &amp; settings</button>
+  </nav>
+
+  <p class="flash" id="flash" role="status" aria-live="polite" hidden></p>
+
+  <!-- ───────── where we stand ───────── -->
+  <section class="card panel" id="panel-stand">
+    <h2>Where we stand</h2>
+    <div class="counts" id="stand-counts"></div>
+    <div id="stand-triage"></div>
+    <h3 class="sub">Breaches with something still owed</h3>
+    <div id="stand-open"></div>
+    <h3 class="sub">What the pack is missing</h3>
+    <p class="hint">Every line here is a question or a gap, never a finding that you are breaking the law. A gap is something a record of processing is expected to carry and this one does not.</p>
+    <div id="stand-findings"></div>
+  </section>
+
+  <!-- ───────── registration ───────── -->
+  <section class="card panel" id="panel-registration" hidden>
+    <h2>Must we register with the Commission?</h2>
+    <div id="reg-triage"></div>
+    <p class="note">This is a triage on the figures you have given, not a determination. Whether an organisation must register is a question for the Commission and for counsel. The thresholds are editable under <strong>Data &amp; settings</strong> because the Commission revises the registration rules — NPC Circular No. 2022-04 replaced NPC Circular 17-01 — so <strong>check the current circular</strong> before you rely on the answer.</p>
+
+    <h3 class="sub">Registration checklist</h3>
+    <div class="progress" id="reg-progress"></div>
+    <div id="reg-checklist"></div>
+  </section>
+
+  <!-- ───────── records of processing ───────── -->
+  <section class="card panel" id="panel-records" hidden>
+    <h2>Records of processing activities</h2>
+    <p class="hint">Activities holding sensitive personal information come first: those carry the heavier duties, and they are the ones that decide the registration threshold and most breach assessments.</p>
+    <div class="tablewrap">
+      <table class="breakdown board" id="records-table">
+        <thead>
+          <tr>
+            <th>Activity</th><th>Our role</th><th>Client</th><th>Personal data</th>
+            <th>Ground</th><th class="num">Individuals</th><th>Review</th><th></th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="empty" id="records-empty" hidden>Nothing recorded yet. Start from the activities below, then edit each one to match what your business actually does.</p>
+
+    <h3 class="sub">Start from a common BPO activity</h3>
+    <p class="hint">A starting point you edit or delete, never a finding about your business. Each one carries the ground this tool would expect and a note saying what to check. None of them ships a retention period: this tool ships none for anything.</p>
+    <div id="starters"></div>
+  </section>
+
+  <!-- ───────── add or edit an activity ───────── -->
+  <section class="card panel" id="panel-activity" hidden>
+    <h2 id="activity-heading">Add a processing activity</h2>
+    <form id="activity-form" autocomplete="off">
+      <div class="row2">
+        <div class="field">
+          <label for="a-name">Name <span class="hint">what the activity is called inside the business</span></label>
+          <div class="inp"><input type="text" id="a-name" maxlength="200" required></div>
+        </div>
+        <div class="field">
+          <label for="a-role">Our role <span class="hint">the question a BPO gets wrong most often</span></label>
+          <select id="a-role"></select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="a-purpose">Purpose <span class="hint">what the personal data is used for, in your own words</span></label>
+        <div class="inp"><textarea id="a-purpose" rows="2" maxlength="2000" required></textarea></div>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="a-client">Client <span class="hint">whose controller you act for; blank for your own processing</span></label>
+          <div class="inp"><input type="text" id="a-client" maxlength="200"></div>
+        </div>
+        <div class="field">
+          <label for="a-system">Data processing system <span class="hint">the name the registration asks for</span></label>
+          <div class="inp"><input type="text" id="a-system" maxlength="200"></div>
+        </div>
+      </div>
+      <div class="field">
+        <label for="a-subjects">Categories of data subject <span class="hint">one per line — our employees, the client's customers, job applicants</span></label>
+        <div class="inp"><textarea id="a-subjects" rows="2" maxlength="2000"></textarea></div>
+      </div>
+
+      <h3 class="sub">Categories of personal data</h3>
+      <p class="hint">Tick <em>sensitive</em> where the category is sensitive personal information under section 3(l) of RA 10173. Get this wrong and the ground, the registration threshold and every breach assessment are wrong with it — so the tool checks what you ticked against the section and raises a question where they differ. Your classification is what is recorded.</p>
+      <div id="a-categories"></div>
+      <div class="addcat">
+        <div class="inp"><input type="text" id="a-newcat" maxlength="200" placeholder="Add a category, or pick one below" list="cat-suggestions"></div>
+        <datalist id="cat-suggestions"></datalist>
+        <button class="btn ghost" type="button" id="a-addcat">Add</button>
+      </div>
+      <div id="a-quickcats" class="quickcats"></div>
+
+      <h3 class="sub">The ground relied on</h3>
+      <div class="field">
+        <label for="a-basis">Ground <span class="hint">section 12 for personal information; section 13 for sensitive personal information</span></label>
+        <select id="a-basis"></select>
+      </div>
+      <p class="basis-help" id="a-basis-help"></p>
+      <div class="field">
+        <label for="a-basisnote">Why that ground applies <span class="hint">required for legitimate interests, for a legal obligation, and for "provided for by existing laws"</span></label>
+        <div class="inp"><textarea id="a-basisnote" rows="2" maxlength="2000"></textarea></div>
+      </div>
+
+      <div class="row2">
+        <div class="field">
+          <label for="a-recipients">Recipients <span class="hint">who the personal data is disclosed to</span></label>
+          <div class="inp"><textarea id="a-recipients" rows="2" maxlength="2000"></textarea></div>
+        </div>
+        <div class="field">
+          <label for="a-retention">Retention <span class="hint">in your own words — this tool ships no period for anything</span></label>
+          <div class="inp"><textarea id="a-retention" rows="2" maxlength="2000"></textarea></div>
+        </div>
+      </div>
+      <div class="field">
+        <label for="a-security">Security measures <span class="hint">organisational, physical and technical — RA 10173 s. 20; NPC Circular No. 2023-06</span></label>
+        <div class="inp"><textarea id="a-security" rows="2" maxlength="2000"></textarea></div>
+      </div>
+
+      <div class="toggles">
+        <label><input type="checkbox" id="a-offshore"> Personal data is transferred outside the Philippines</label>
+        <label><input type="checkbox" id="a-automated"> Involves automated decision-making or profiling</label>
+      </div>
+      <div class="field" id="a-offshore-field" hidden>
+        <label for="a-offshorenote">Where to, and under what arrangement</label>
+        <div class="inp"><textarea id="a-offshorenote" rows="2" maxlength="2000"></textarea></div>
+      </div>
+
+      <div class="row2">
+        <div class="field">
+          <label for="a-count">Individuals <span class="hint">how many people this activity's data is about</span></label>
+          <div class="inp"><input type="number" id="a-count" min="0" step="1"></div>
+        </div>
+        <div class="field">
+          <label for="a-scount">…of whom sensitive personal information <span class="hint">counted in individuals, which is how the threshold is counted</span></label>
+          <div class="inp"><input type="number" id="a-scount" min="0" step="1"></div>
+        </div>
+      </div>
+
+      <div class="btnrow">
+        <button class="btn primary" type="submit">Save this activity</button>
+        <button class="btn ghost" type="button" id="activity-reset">Start a new one</button>
+      </div>
+      <input type="hidden" id="a-id">
+    </form>
+  </section>
+
+  <!-- ───────── DPO pack ───────── -->
+  <section class="card panel" id="panel-dpo" hidden>
+    <h2>Data Protection Officer</h2>
+    <p class="hint">Every personal information controller and every personal information processor must designate a Data Protection Officer — RA 10173 and its Implementing Rules and Regulations, with the detail of the role in NPC Advisory No. 2017-01. There is no small-business exemption from this.</p>
+    <form id="dpo-form" autocomplete="off">
+      <div class="row2">
+        <div class="field">
+          <label for="d-name">Name</label>
+          <div class="inp"><input type="text" id="d-name" maxlength="200"></div>
+        </div>
+        <div class="field">
+          <label for="d-position">Position in the organisation</label>
+          <div class="inp"><input type="text" id="d-position" maxlength="200"></div>
+        </div>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="d-email">E-mail <span class="hint">a breach notification must carry this</span></label>
+          <div class="inp"><input type="email" id="d-email" maxlength="200"></div>
+        </div>
+        <div class="field">
+          <label for="d-phone">Contact number</label>
+          <div class="inp"><input type="text" id="d-phone" maxlength="200"></div>
+        </div>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="d-designated">Designated on</label>
+          <div class="inp"><input type="date" id="d-designated"></div>
+        </div>
+        <div class="field">
+          <label for="d-registeredon">Registered with the Commission on <span class="hint">leave blank if not registered</span></label>
+          <div class="inp"><input type="date" id="d-registeredon"></div>
+        </div>
+      </div>
+      <div class="field">
+        <label for="d-instrument">Where the designation is written down <span class="hint">board resolution, office order or letter of appointment, and where the paper is kept — no document is stored here</span></label>
+        <div class="inp"><textarea id="d-instrument" rows="2" maxlength="2000"></textarea></div>
+      </div>
+      <div class="field">
+        <label for="d-published">Where the contact details are published <span class="hint">so a data subject can reach the DPO</span></label>
+        <div class="inp"><textarea id="d-published" rows="2" maxlength="2000"></textarea></div>
+      </div>
+      <div class="field">
+        <label for="d-cops">Compliance Officers for Privacy <span class="hint">one per line, for a branch or a second site; each reports to the DPO</span></label>
+        <div class="inp"><textarea id="d-cops" rows="2" maxlength="2000"></textarea></div>
+      </div>
+      <div class="field">
+        <label for="d-notes">Notes</label>
+        <div class="inp"><textarea id="d-notes" rows="2" maxlength="2000"></textarea></div>
+      </div>
+      <div class="btnrow"><button class="btn primary" type="submit">Save the DPO record</button></div>
+    </form>
+
+    <h3 class="sub">Appointment pack checklist</h3>
+    <div class="progress" id="dpo-progress"></div>
+    <div id="dpo-checklist"></div>
+  </section>
+
+  <!-- ───────── privacy manual ───────── -->
+  <section class="card panel" id="panel-manual" hidden>
+    <h2>Privacy manual and management programme</h2>
+    <p class="hint">The generator lays out the manual's structure and fills in what your records of processing already say. Where the pack has no fact it writes <code>[TO FILL IN: …]</code> rather than inventing something plausible — a plausible invention in a privacy manual is worse than a visible hole. The judgement in it is yours, and it needs a lawyer's eye before it is adopted.</p>
+    <div class="btnrow">
+      <button class="btn primary" type="button" id="manual-preview">Generate the manual</button>
+      <a class="btn ghost" id="manual-download" href="api/manual.md" download>Download it as Markdown</a>
+      <button class="btn ghost" type="button" id="manual-print">Print the preview</button>
+    </div>
+    <pre class="doc" id="manual-body" hidden></pre>
+
+    <h3 class="sub">The Commission's five pillars</h3>
+    <div class="progress" id="manual-progress"></div>
+    <div id="manual-checklist"></div>
+  </section>
+
+  <!-- ───────── breach runbook ───────── -->
+  <section class="card panel" id="panel-breach" hidden>
+    <h2>Personal data breach register and 72-hour runbook</h2>
+    <p class="append-note">
+      <strong>This register is append-only.</strong> An entry cannot be edited or deleted once it is
+      written, and its reference and the time it was written come from this machine's clock, never
+      from the form. A mistake is put right by appending a correcting entry that names the one it
+      corrects; both stay visible. A register whose entries can be rewritten is evidence of nothing.
+    </p>
+
+    <h3 class="sub">Record an incident or a drill</h3>
+    <form id="incident-form" autocomplete="off">
+      <div class="row2">
+        <div class="field">
+          <label for="i-title">What happened, in a line</label>
+          <div class="inp"><input type="text" id="i-title" maxlength="200" required></div>
+        </div>
+        <div class="field">
+          <label for="i-discovered">When we knew <span class="hint">knowledge of, or reasonable belief in, the breach — the 72 hours run from here</span></label>
+          <div class="inp"><input type="datetime-local" id="i-discovered"></div>
+        </div>
+      </div>
+      <div class="field">
+        <label for="i-description">Nature of the breach <span class="hint">the notification must describe this</span></label>
+        <div class="inp"><textarea id="i-description" rows="2" maxlength="2000"></textarea></div>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="i-systems">Systems and records affected</label>
+          <div class="inp"><input type="text" id="i-systems" maxlength="2000"></div>
+        </div>
+        <div class="field">
+          <label for="i-subjects">Affected data subjects <span class="hint">best estimate; at 100 or more the circular allows no delay</span></label>
+          <div class="inp"><input type="number" id="i-subjects" min="0" step="1"></div>
+        </div>
+      </div>
+      <div class="field">
+        <label for="i-activities">Records of processing touched <span class="hint">hold Ctrl or Cmd to pick more than one</span></label>
+        <select id="i-activities" multiple size="4"></select>
+      </div>
+
+      <h3 class="sub">The three conditions</h3>
+      <p class="hint">Notification is mandatory where all three concur — RA 10173 s. 20(f); IRR Rule IX s. 38; NPC Circular 16-03. In the first hours the honest answer is often <em>unknown</em>, and the clock runs through it: the Commission is to be notified on the information available even where the full extent is not yet known.</p>
+      <div class="conds">
+        <div class="field">
+          <label for="i-sensitive">Sensitive personal information, or information that may enable identity fraud, is involved</label>
+          <select id="i-sensitive"><option value="unknown">Unknown</option><option value="yes">Yes</option><option value="no">No</option></select>
+        </div>
+        <div class="field">
+          <label for="i-acquired">There is reason to believe it may have been acquired by an unauthorised person</label>
+          <select id="i-acquired"><option value="unknown">Unknown</option><option value="yes">Yes</option><option value="no">No</option></select>
+        </div>
+        <div class="field">
+          <label for="i-harm">That acquisition is likely to give rise to a real risk of serious harm</label>
+          <select id="i-harm"><option value="unknown">Unknown</option><option value="yes">Yes</option><option value="no">No</option></select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="i-harmnote">The reasoning on serious harm <span class="hint">this is the part a regulator reads, and the part nobody writes down at the time</span></label>
+        <div class="inp"><textarea id="i-harmnote" rows="2" maxlength="2000"></textarea></div>
+      </div>
+      <div class="field">
+        <label for="i-measures">Measures taken to address the breach <span class="hint">the notification must describe these too</span></label>
+        <div class="inp"><textarea id="i-measures" rows="2" maxlength="2000"></textarea></div>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="i-corrects">Corrects an earlier entry <span class="hint">leave blank unless this entry puts an earlier one right</span></label>
+          <select id="i-corrects"></select>
+        </div>
+        <div class="field">
+          <label><input type="checkbox" id="i-drill"> This is a drill, not a real breach</label>
+          <p class="hint">Drills are numbered apart, counted apart, and never included in the annual report of actual incidents. The notification draft generated from a drill says DRILL at the top.</p>
+        </div>
+      </div>
+      <div class="btnrow"><button class="btn primary" type="submit">Append to the register</button></div>
+    </form>
+
+    <h3 class="sub">The register</h3>
+    <div class="btnrow">
+      <label class="inlinecheck"><input type="checkbox" id="ledger-drills" checked> Show drills</label>
+      <a class="btn ghost" id="ledger-export" href="api/breach-register.csv" download>Download the register</a>
+    </div>
+    <div id="ledger-body"></div>
+
+    <h3 class="sub">Annual security incident report</h3>
+    <p class="hint">NPC Circular 16-03, section 22: every security incident and personal data breach in a calendar year, including the ones that required no notification. The submission date is yours to set under <strong>Data &amp; settings</strong> from the Commission's current notice — this tool asserts none.</p>
+    <div class="row2">
+      <div class="field">
+        <label for="annual-year">Year</label>
+        <div class="inp"><input type="number" id="annual-year" min="1900" max="2200" step="1"></div>
+      </div>
+      <div class="field">
+        <label>&nbsp;</label>
+        <div class="btnrow"><button class="btn ghost" type="button" id="annual-run">Summarise the year</button></div>
+      </div>
+    </div>
+    <div id="annual-body"></div>
+  </section>
+
+  <!-- ───────── data & settings ───────── -->
+  <section class="card panel" id="panel-data" hidden>
+    <h2>The organisation</h2>
+    <form id="org-form" autocomplete="off">
+      <div class="row2">
+        <div class="field">
+          <label for="o-name">Registered name</label>
+          <div class="inp"><input type="text" id="o-name" maxlength="200"></div>
+        </div>
+        <div class="field">
+          <label for="o-trade">Trading name <span class="hint">if it differs</span></label>
+          <div class="inp"><input type="text" id="o-trade" maxlength="200"></div>
+        </div>
+      </div>
+      <div class="field">
+        <label for="o-address">Registered office</label>
+        <div class="inp"><textarea id="o-address" rows="2" maxlength="2000"></textarea></div>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="o-registration">SEC or DTI registration number</label>
+          <div class="inp"><input type="text" id="o-registration" maxlength="200"></div>
+        </div>
+        <div class="field">
+          <label for="o-email">General contact e-mail</label>
+          <div class="inp"><input type="email" id="o-email" maxlength="200"></div>
+        </div>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="o-headcount">Persons employed <span class="hint">one of the two registration thresholds</span></label>
+          <div class="inp"><input type="number" id="o-headcount" min="0" step="1"></div>
+        </div>
+        <div class="field">
+          <label for="o-sensitive">Individuals whose sensitive personal information we process <span class="hint">across the organisation, without counting anybody twice — the tool will not guess this</span></label>
+          <div class="inp"><input type="number" id="o-sensitive" min="0" step="1"></div>
+        </div>
+      </div>
+      <div class="btnrow"><button class="btn primary" type="submit">Save the organisation</button></div>
+    </form>
+
+    <h2 class="sub2">Figures this tool will not assert</h2>
+    <p class="hint">Each of these is yours to set. Where a figure is marked <span class="basis convention">check current rules</span> the tool could not source a current one and refuses to invent it.</p>
+    <form id="settings-form" autocomplete="off">
+      <div class="row2">
+        <div class="field">
+          <label for="s-empthreshold">Registration threshold: persons employed <span class="basis statute">NPC Circular No. 2022-04, s. 5</span></label>
+          <div class="inp"><input type="number" id="s-empthreshold" min="1" step="1"></div>
+        </div>
+        <div class="field">
+          <label for="s-sensthreshold">Registration threshold: individuals with sensitive personal information <span class="basis statute">NPC Circular No. 2022-04, s. 5</span></label>
+          <div class="inp"><input type="number" id="s-sensthreshold" min="1" step="1"></div>
+        </div>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="s-status">Our registration state</label>
+          <select id="s-status">
+            <option value="unknown">Not recorded</option>
+            <option value="registered">Registered with the Commission</option>
+            <option value="declared">Sworn declaration filed (not covered by mandatory registration)</option>
+            <option value="none">Nothing filed</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="s-ref">Registration or declaration reference</label>
+          <div class="inp"><input type="text" id="s-ref" maxlength="200"></div>
+        </div>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="s-filed">Filed on</label>
+          <div class="inp"><input type="date" id="s-filed"></div>
+        </div>
+        <div class="field">
+          <label for="s-expires">Runs out on <span class="basis convention">check current rules</span></label>
+          <div class="inp"><input type="date" id="s-expires"></div>
+        </div>
+      </div>
+      <div class="field">
+        <label for="s-annual">Annual security incident report due <span class="basis convention">check current rules</span></label>
+        <div class="inp"><input type="text" id="s-annual" maxlength="200" placeholder="from the Commission's current notice"></div>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="s-manualreviewed">Privacy manual last reviewed</label>
+          <div class="inp"><input type="date" id="s-manualreviewed"></div>
+        </div>
+        <div class="field">
+          <label for="s-piareviewed">Privacy impact assessment last reviewed <span class="hint">NPC Advisory No. 2017-03</span></label>
+          <div class="inp"><input type="date" id="s-piareviewed"></div>
+        </div>
+      </div>
+      <div class="btnrow"><button class="btn primary" type="submit">Save these figures</button></div>
+    </form>
+
+    <h2 class="sub2">Spreadsheet in and out</h2>
+    <p class="hint">The records of processing go out and come back as one CSV. The breach register goes out only: importing over an append-only register would defeat the point of it, so no import mode touches it.</p>
+    <div class="btnrow">
+      <a class="btn ghost" href="api/activities.csv" download>Download the records of processing</a>
+      <a class="btn ghost" href="api/breach-register.csv" download>Download the breach register</a>
+    </div>
+    <div class="row2">
+      <div class="field">
+        <label for="import-file">Load records of processing from a CSV</label>
+        <div class="inp"><input type="file" id="import-file" accept=".csv,text/csv"></div>
+      </div>
+      <div class="field">
+        <label for="import-mode">How</label>
+        <select id="import-mode">
+          <option value="merge">Merge into what is here</option>
+          <option value="replace">Replace the records of processing</option>
+        </select>
+      </div>
+    </div>
+    <div class="btnrow"><button class="btn ghost" type="button" id="import-run">Load the file</button></div>
+    <div id="import-report"></div>
+
+    <h2 class="sub2">Where your pack is stored</h2>
+    <p class="note">
+      One JSON file, at the path below, printed when the tool starts. It holds your processing
+      records, your Data Protection Officer's details and your whole breach register — personal data
+      about your staff and your clients' customers. It is written with owner-only permissions
+      (<code>0600</code>), which means <strong>anyone who can read that path on this machine can read
+      the pack</strong>: the account that runs the tool, anyone who can become that account or
+      <code>root</code>, anyone with the disk if it is not encrypted, and any backup or sync tool
+      pointed at that folder. Nobody else. Put it on an encrypted volume and keep it out of a shared
+      drive.
+    </p>
+    <p class="note" id="data-file-full"></p>
+    <p class="note">
+      Nothing leaves this machine. The interface is embedded in the binary, the tool binds to the
+      loopback address, and it makes <strong>no outbound network call of any kind</strong> — no
+      account, no telemetry, no analytics, no update check, no third-party script or font, and no
+      connection to the Commission or to any other government system.
+    </p>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · free tools for small businesses · MIT licensed · not legal advice</span>
+    <span><a href="https://sreenivas-sadhu-prabhakara.github.io/npc-privacy-compliance-pack-bpo/">About this tool</a></span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+<title>NPC Privacy Compliance Pack for BPO · Open MSME</title>
+<meta name="description" content="A free, single-binary record-keeping aid for a small Philippine BPO under the Data Privacy Act of 2012: records of processing activities, an NPC registration triage, a Data Protection Officer appointment pack, a privacy manual generator, and an append-only personal data breach register with the 72-hour clock. Not legal advice; all data stays on your own machine.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> NPC Privacy Pack <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">BPO &amp; outsourcing · Philippines</p>
+    <h1>NPC privacy compliance pack for a small BPO</h1>
+    <p class="lede">A BPO is paid to hold other people's personal data. Under the Data Privacy Act that makes it a personal information processor with duties it cannot sign away — a DPO, records of processing, security measures, and seventy-two hours to notify a breach. This keeps all of it in one file on your own machine, and starts the clock when you need it.</p>
+    <div class="who">
+      <span class="pill">Micro and small BPOs, VA agencies, back-office teams</span>
+      <span class="pill reg">RA 10173 · IRR Rule IX s. 38 · NPC Circulars 16-03, 2022-04, 2023-06 · NPC Advisory 2017-01</span>
+      <span class="pill">One binary, runs on your own machine</span>
+    </div>
+  </section>
+
+  <div class="prose">
+
+    <div class="note">
+      <p><strong>This is a record-keeping and preparation aid. It is not legal advice.</strong> It does not make anyone compliant, certified or registered. It files nothing with the National Privacy Commission, it notifies nobody, and it is connected to no government system. It knows only what you type into it.</p>
+      <p>Confirm every citation, threshold and deadline with the Commission and with counsel before you act on anything here. The Commission revises its circulars: NPC Circular No. 2022-04 replaced NPC Circular 17-01 on registration, and NPC Circular No. 2023-06 repealed NPC Circular 16-01 on security, both within a few years of being issued.</p>
+    </div>
+
+    <h2>What it does</h2>
+
+    <p>Four things, built around one set of records.</p>
+
+    <p><strong>Records of processing activities.</strong> Every thing the business does with personal data, recorded with the role it does it in, the categories of data subject, the categories of personal data, the ground relied on, the recipients, the transfers, the retention and the security measures. Everything else in the pack is generated from these: the registration triage counts against them, the privacy manual is written out of them, and a breach entry points at them.</p>
+
+    <p><strong>A registration triage.</strong> On your own headcount and your own count of individuals, which of the named criteria for registration with the Commission are met — and, plainly, when the tool cannot answer because a figure is missing. It never guesses either number.</p>
+
+    <p><strong>A Data Protection Officer pack.</strong> The DPO's details, where the designation is written down, where the contact details are published, the Compliance Officers for Privacy at other sites, and a checklist of what the designation involves, each line labelled with whether it is fixed by law, set out in NPC guidance, or this tool's own suggestion.</p>
+
+    <p><strong>A 72-hour breach runbook, on an append-only register.</strong> The three-condition test, the clock, the steps with their citations, and a notification draft built from the entry. Drills go in the same register, numbered apart and counted apart, so you can run one without faking a breach.</p>
+
+    <h2>The part that matters: the register is append-only</h2>
+
+    <p>A breach register is a legally significant record. If it can be rewritten after the fact, it is evidence of nothing — and the one thing a regulator asks about a breach is what you knew and when.</p>
+
+    <p>So this register only ever grows:</p>
+
+    <ul>
+      <li><strong>An entry cannot be edited or deleted.</strong> There is no route in the API that does it, and no button in the interface that offers it.</li>
+      <li><strong>The entry's reference and the time it was written come from the machine's clock</strong>, not from the form. Whatever the request says about either is discarded. A caller cannot back-date an entry to look as though it was written on the night.</li>
+      <li><strong>The time you knew is a stated fact, kept beside the time you wrote it down</strong>, and the gap between them is computed and shown on every entry: <em>this entry was written 46 hours after the stated time of discovery</em>. A late record is a fact about the register, and the register says so rather than letting the entry look contemporaneous.</li>
+      <li><strong>A mistake is put right by appending a correction</strong> that names the entry it corrects. Both stay visible, the original keeps its numbers, and a second correction of the same entry is refused so the chain stays readable.</li>
+      <li><strong>An event cannot be dated in the future, or before the breach was discovered.</strong></li>
+      <li><strong>No import touches it.</strong> You can load the records of processing from a spreadsheet, replacing them wholesale; the register is exported only. An append-only register that a CSV can overwrite is not append-only.</li>
+    </ul>
+
+    <h2>The 72 hours, worked</h2>
+
+    <p>A team leader's laptop goes from a car on a Monday night. It is reported at eight the next morning, and it held an export of a client's customer list.</p>
+
+    <pre>PDB-2026-001  Agent laptop taken from a car
+  knew          2026-03-02T08:00:00+08:00
+  72 hours      2026-03-05T08:00:00+08:00     41 h 12 min left
+  entry written 2026-03-02T08:48:00+08:00     48 min after discovery
+
+  three conditions   RA 10173 s. 20(f); IRR Rule IX s. 38; NPC Circular 16-03
+    sensitive personal information involved .......... yes
+    may have been acquired by an unauthorised person . yes
+    real risk of serious harm ........................ yes
+  → All three concur. The Commission and the affected data subjects
+    must be notified within 72 hours of knowledge.
+
+  140 affected data subjects — NPC Circular 16-03 allows NO DELAY in
+  notification where the breach involves at least 100 data subjects.
+
+  ○ contain the breach and secure the system
+  ○ assess, and write down the reasoning on serious harm
+  ○ notify the Commission            due 2026-03-05T08:00:00+08:00
+  ○ notify the affected data subjects due 2026-03-05T08:00:00+08:00
+  ○ submit the full report            due 2026-03-07T08:00:00+08:00
+  ○ carry into the annual security incident report for 2026
+
+  still missing from the notification draft
+    · no reasoning on the real risk of serious harm</pre>
+
+    <p>The condition answers are <em>yes</em>, <em>no</em> and <em>unknown</em>, and three values rather than two is deliberate. In the first hours the honest answer to "was it acquired by an unauthorised person?" is usually that nobody knows, and a register that forces a yes or a no at that point records a guess as a finding. <strong>The clock runs through unknown.</strong> A definite <em>no</em> to any one condition settles it — notification is not mandatory on that test — and the incident still belongs in the register and in the annual report.</p>
+
+    <h2>Who it's for</h2>
+
+    <p>Micro and small BPOs, virtual assistant agencies and back-office teams in the <strong>Philippines</strong> that handle a client's personal data: twenty seats in Cebu, a dozen VAs working for a US clinic, a forty-person collections floor. The operators without a compliance department, where the person who would be the Data Protection Officer also runs the operation.</p>
+
+    <p>It is just as useful below the registration thresholds. Being under 250 employees and under 1,000 individuals with sensitive personal information removes the registration duty and <strong>nothing else</strong>: the DPO, the records of processing, the security measures and the breach duties all still apply, and a controller or processor that is not covered by mandatory registration files a sworn declaration with the Commission instead.</p>
+
+    <h2>The rules it implements</h2>
+
+    <h3>The seventy-two hours</h3>
+    <p>The Commission and the affected data subjects are to be notified <strong>within seventy-two hours</strong> of knowledge of, or reasonable belief in, a personal data breach requiring notification — the <strong>Implementing Rules and Regulations of Republic Act No. 10173, Rule IX, section 38</strong>, and <strong>NPC Circular 16-03 (Personal Data Breach Management)</strong>. Notification to the Commission is made on the information available even where the full extent of the breach is not yet known.</p>
+    <p>Notification is mandatory where <strong>all three</strong> of these concur, from <strong>section 20(f) of the Act</strong> and the circular: sensitive personal information, or other information that may be used to enable identity fraud, is involved; there is reason to believe it may have been acquired by an unauthorised person; and the controller or the Commission believes the acquisition is likely to give rise to a real risk of serious harm to an affected data subject.</p>
+    <p>Notification may be delayed only to the extent necessary to determine the scope of the breach, prevent further disclosures or restore reasonable integrity — and there is <strong>no delay at all</strong> where the breach involves at least <strong>100 data subjects</strong>, or where the disclosure of sensitive personal information will harm or adversely affect a data subject. The tool raises that flag on the entry rather than leaving it in a policy document nobody opens at two in the morning.</p>
+    <p>A <strong>full report</strong> follows within <strong>five days</strong> unless the Commission allows more time. The tool shows that date from the notification once one is recorded, and from the date of knowledge until then — saying which it is using, because the two are not the same thing.</p>
+
+    <h3>The annual security incident report</h3>
+    <p><strong>NPC Circular 16-03, section 22</strong>: an annual report to the Commission of every security incident and personal data breach in a calendar year, <strong>including the ones that did not require notification</strong>. The tool summarises the year from the register and excludes drills from the count.</p>
+    <p><strong>The submission date is a field you fill in</strong>, labelled <em>check current rules</em>. The Commission has announced it by notice in past years rather than fixing one permanently, so this tool asserts none.</p>
+
+    <h3>Registration with the Commission</h3>
+    <p><strong>NPC Circular No. 2022-04</strong> (Registration of Personal Data Processing Systems, Notification Regarding Automated Decision-Making or Profiling, Designation of Data Protection Officer, and the NPC Seal of Registration), issued 5 December 2022 and in force from 11 January 2023, superseding NPC Circular 17-01. Registration is mandatory, under <strong>section 5</strong>, for a personal information controller or processor that <strong>employs at least 250 persons</strong>, or that <strong>processes sensitive personal information of at least 1,000 individuals</strong>.</p>
+    <p>A data processing system involving <strong>automated decision-making or profiling</strong> is to be registered in every case, whatever the headcount. A <strong>newly implemented</strong> data processing system is to be registered within <strong>twenty days</strong> of the date it starts operating. Registration runs through the <strong>NPC Registration System</strong>, the Commission's online platform; since 3 February 2023 the Commission does not accept registration through other channels. A controller or processor that is <em>not</em> covered by mandatory registration files a <strong>sworn declaration</strong> instead — Annex 1 of the circular — and may register voluntarily.</p>
+    <p>Both thresholds are shipped as <strong>editable defaults</strong> rather than as fixed numbers, for the reason the registration rules themselves demonstrate: the Commission revises them, and an out-of-date threshold inside a tool is worse than a field you check.</p>
+
+    <h3>Sensitive personal information, and why the ground depends on it</h3>
+    <p>Section 12 of the Act lists the grounds on which personal information may be processed. <strong>Section 13 opens with a prohibition</strong> and then lists the only cases in which sensitive personal information and privileged information may be processed. So a record of processing that holds sensitive personal information and cites a section 12 ground has cited the wrong provision — and the tool refuses to save it, naming the section.</p>
+    <p>Which makes the classification the load-bearing fact in the whole pack, and it is the one small employers get wrong. <strong>Section 3(l)(3)</strong> makes information issued by a government agency and peculiar to an individual sensitive personal information, <em>including social security numbers, licences, and tax returns</em>. An ordinary Philippine payroll file holds SSS, PhilHealth, Pag-IBIG and TIN numbers. That file is full of sensitive personal information, and a great many packs record it as ordinary.</p>
+    <p>So the tool ships the categories a small BPO actually holds, each mapped to the limb of section 3(l) it falls under with the reason stated, and compares them against what you ticked — in both directions. A category you recorded as ordinary that looks sensitive on the face of the section raises a <strong>question</strong>. One you recorded as sensitive that is not named in the section gets a <strong>note</strong> asking you to keep the reason with the record, because there may well be one in context. <strong>Your classification is what is recorded.</strong> The tool never changes it.</p>
+
+    <h3>The Data Protection Officer</h3>
+    <p>Every personal information controller and every personal information processor must designate a Data Protection Officer, under the Act and its Implementing Rules and Regulations, with the detail of the role in <strong>NPC Advisory No. 2017-01</strong> (Designation of Data Protection Officers, 14 March 2017): the designation in writing, a full-time or organic employee, independence and no conflicting duty, direct reporting to the highest management, contact details published so a data subject can reach them, and a <strong>Compliance Officer for Privacy</strong> for a branch or regional office, reporting to the DPO.</p>
+
+    <h3>Security measures</h3>
+    <p><strong>Section 20</strong> of the Act requires reasonable and appropriate organisational, physical and technical measures. <strong>NPC Circular No. 2023-06</strong> sets minimum requirements for the security of personal data and applies to the private sector as well as to government, repealing NPC Circular 16-01, which covered government agencies only. The tool records your measures per processing activity and carries them into the manual; it prescribes none, because a minimum security standard is a thing to read against your own systems and not a checkbox.</p>
+
+    <h2>What it will not tell you</h2>
+
+    <p>Four places where this tool stops short rather than assert something it cannot stand behind.</p>
+
+    <details class="assumptions">
+      <summary>No penalty figure. Anywhere.</summary>
+      <p>Chapter VIII of Republic Act No. 10173 creates criminal offences — among them <strong>section 30, concealment of a security breach involving sensitive personal information</strong> — each carrying imprisonment and a fine, and the Commission may impose administrative fines separately. This tool names the offence where it is relevant and <strong>quotes no amount and no term of imprisonment for any of them</strong>. Penalties are a matter for counsel and for the current text of the law, not for a checklist, and a figure quoted wrongly in a compliance tool is worse than no figure at all.</p>
+    </details>
+
+    <details class="assumptions">
+      <summary>No retention period, for anything.</summary>
+      <p>How long a BPO may keep a client's personal data comes from the contract with that client, from the law the client is subject to, and from the purpose of the processing. There is no national table and this tool ships none — not even in the shipped starting activities, which deliberately leave retention blank. Every retention period in your records of processing is in your own words.</p>
+    </details>
+
+    <details class="assumptions">
+      <summary>No annual report deadline, and no registration validity period.</summary>
+      <p>NPC Circular 16-03 section 22 requires the annual security incident report; the Commission has announced the submission date by notice in past years rather than fixing one permanently, so the date is a field you fill in from the Commission's current notice, labelled <em>check current rules</em>. The same for how long a registration or a sworn declaration runs: the tool warns on the date you put in, and asserts no period of its own.</p>
+    </details>
+
+    <details class="assumptions">
+      <summary>No determination that you must register, and no sector list.</summary>
+      <p>The registration screen is a <strong>triage</strong> on the figures you gave, reporting which named criterion is met, and nothing more. Whether an organisation must register is a question for the Commission and for counsel. The tool checks the two thresholds in NPC Circular No. 2022-04 section 5 and the automated decision-making rule; it ships <strong>no list of sectors said to pose a risk</strong>, because we could not confirm the current one, and a BPO reading its own industry on an out-of-date list would be relying on something we could not source.</p>
+    </details>
+
+    <h2>Install &amp; run</h2>
+    <p>One binary, nothing outside the Go standard library. With Go 1.25 or later:</p>
+    <pre># build it once, then run the binary anywhere
+go build -o npc-privacy-compliance-pack-bpo .
+./npc-privacy-compliance-pack-bpo
+
+# or run it straight from the source directory
+go run .
+
+# choose a different port or data file
+./npc-privacy-compliance-pack-bpo -addr 127.0.0.1:8137 -data ~/privacy/pack.json
+
+# run the tests
+go test ./...</pre>
+    <p>Then open <code>http://127.0.0.1:8080/</code>. It binds to the loopback address, so it is not reachable from your network unless you deliberately change <code>-addr</code>.</p>
+    <p>Start under <strong>Records of processing</strong> with one of the shipped starting activities — recruitment, payroll, a client support queue, quality monitoring, site access, data subject requests — then edit each one to match what your business actually does. They are a starting point you edit or delete, never a finding about your business.</p>
+
+    <h2>Where your data is stored, and who can read it</h2>
+    <p>One JSON file, at the path given by <code>-data</code>, printed when the tool starts and shown in the interface. It holds your processing records, your Data Protection Officer's details and your whole breach register — <strong>personal data about your staff and your clients' customers</strong>.</p>
+    <p>It is written with <strong>owner-only permissions</strong> (<code>0600</code>), and written atomically — to a temporary file in the same directory, then renamed into place — so an interrupted write cannot corrupt what you already had.</p>
+    <p>Owner-only means <strong>the account that runs the tool can read it, and so can anyone who can become that account or <code>root</code> on that machine</strong>. So can anyone who takes the disk, if the disk is not encrypted, and so can any backup, sync or antivirus tool pointed at that folder. Nobody else. Put it on an encrypted volume, keep it out of a shared drive, and back it up by copying that one file somewhere equally private.</p>
+    <p><strong>No document is ever uploaded or stored.</strong> The DPO's designation, the client agreements and the breach evidence stay where they are; the pack holds a <em>reference</em> to where each is kept, in your own words. There is no document vault here and there is not going to be one.</p>
+    <p>Nothing leaves your machine. The interface is embedded in the binary, the tool binds to loopback, and it makes <strong>no outbound network call of any kind</strong> — no account, no telemetry, no analytics, no update check, no third-party script or font, and no connection to the Commission or to any other government system.</p>
+
+    <h2>Features</h2>
+    <div class="featgrid">
+      <div class="feat">
+        <h3>Append-only breach register</h3>
+        <p>Entries that cannot be edited or deleted, references and write times from the machine's clock, corrections appended with the original left standing, and the gap between knowing and recording shown on every entry.</p>
+      </div>
+      <div class="feat">
+        <h3>The three-condition test</h3>
+        <p>Yes, no and unknown, with the clock running through unknown and a definite no settling it. Each condition cited to the provision it comes from.</p>
+      </div>
+      <div class="feat">
+        <h3>Drills in the same register</h3>
+        <p>Numbered apart, counted apart, excluded from the annual report, and the notification draft generated from a drill says DRILL at the top and tells you not to send it.</p>
+      </div>
+      <div class="feat">
+        <h3>Section 13 enforced, not suggested</h3>
+        <p>A record of processing that holds sensitive personal information cannot be saved on a section 12 ground. The refusal names the section and says why.</p>
+      </div>
+      <div class="feat">
+        <h3>Section 3(l) classification check</h3>
+        <p>Thirty-odd categories a Philippine BPO actually holds, each mapped to the limb that makes it sensitive, compared against what you ticked — in both directions, as a question, never as a ruling.</p>
+      </div>
+      <div class="feat">
+        <h3>Privacy manual generator</h3>
+        <p>The manual's structure filled in from your own records of processing, with <code>[TO FILL IN: …]</code> wherever the pack has no fact — a visible hole instead of a plausible invention.</p>
+      </div>
+      <div class="feat">
+        <h3>Notification draft from the entry</h3>
+        <p>Nature of the breach, personal data possibly involved, measures taken, the DPO's details, and a list of what the draft is still missing. A draft to check and send yourself; the tool files nothing.</p>
+      </div>
+      <div class="feat">
+        <h3>Registration triage that admits ignorance</h3>
+        <p>Three named criteria against your own figures, and a plain "cannot be answered yet" when a figure is missing. It never guesses a headcount or a count of individuals.</p>
+      </div>
+      <div class="feat">
+        <h3>A review, not a score</h3>
+        <p>Gaps, questions and notes across the whole pack, each pointed at the record it concerns and the provision behind it. No compliance percentage, because there is no such number.</p>
+      </div>
+    </div>
+
+    <div class="note">
+      <p><strong>This tool does not make you compliant.</strong> It is a place to keep records and a way to rehearse a breach. It is not legal advice, it is not a certification, it is not a filing service, and it submits nothing on your behalf. A pack that looks complete in this tool is a pack that looks complete in this tool.</p>
+      <p>Confirm every citation, threshold and deadline against the current text of Republic Act No. 10173, its Implementing Rules and Regulations, and the National Privacy Commission's current circulars and advisories — and take advice on the ones that matter to you.</p>
+    </div>
+
+  </div>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · free tools for small businesses · MIT licensed · not legal advice</span>
+    <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+</body>
+</html>

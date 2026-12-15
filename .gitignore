@@ -1,0 +1,21 @@
+# the built binary
+/npc-privacy-compliance-pack-bpo
+/npc-privacy-compliance-pack-bpo.exe
+
+# the compliance file — this is a real company's processing records, DPO
+# details and breach register. It never goes into version control.
+*-data.json
+*-data.json.tmp-*
+processing-activities.csv
+breach-register.csv
+privacy-manual.md
+
+# scratch space for local test runs
+.tmp/
+
+# editor and OS litter
+.DS_Store
+*.swp
+*~
+.idea/
+.vscode/
