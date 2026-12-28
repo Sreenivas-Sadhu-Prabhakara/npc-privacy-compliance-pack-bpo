@@ -315,9 +315,16 @@ func (r *Register) Manual(asOf Stamp) string {
 	}
 	w("")
 	if r.Settings.PIAReviewed.Zero() {
-		w("Privacy impact assessment last reviewed: %s", fill("the date of the last privacy impact assessment — NPC Advisory No. 2017-03"))
+		w("Privacy impact assessment last reviewed: %s", fill("the date of the last privacy impact assessment — "+PIAInstrument(asOf)))
 	} else {
 		w("Privacy impact assessment last reviewed: %s", r.Settings.PIAReviewed.Day())
+	}
+	if !asOf.Time().Before(PIACircularFrom) {
+		w("")
+		w("Privacy impact assessments are governed by NPC Circular No. 2026-01 from %s, replacing NPC Advisory", PIACircularFrom.Format("2 January 2006"))
+		w("No. 2017-03; organisations have until %s to comply. The circular sets out when an assessment", PIAComplyBy)
+		w("is mandatory. Check each data processing system against its list: this manual decides neither")
+		w("that a system needs one nor that it is exempt.")
 	}
 	w("")
 	w("This manual, and the records of processing it is generated from, are to be reviewed whenever a")
@@ -387,7 +394,8 @@ func securityFromActivities(activities []Activity) string {
 // Protection Officer's contact details.
 //
 // It is a draft to be checked and completed. This tool files nothing: the
-// Commission's notification goes through the Commission's own channels.
+// Commission's notification goes through its Data Breach Notification
+// Management System (NPC Advisory No. 2026-02).
 func (r *Register) Notification(incident Incident, asOf Stamp) string {
 	assessment := r.Assess(incident, asOf)
 	var b strings.Builder
@@ -404,8 +412,8 @@ func (r *Register) Notification(incident Incident, asOf Stamp) string {
 	} else {
 		w("# Draft notification of a personal data breach — %s", incident.Ref)
 		w("")
-		w("> **Draft. Check it, complete it, and have the Data Protection Officer send it through the**")
-		w("> **Commission's own channels.** This tool files nothing and notifies nobody.")
+		w("> **Draft. Check it, complete it, and have the Data Protection Officer send it through**")
+		w("> **%s.** This tool files nothing and notifies nobody.", BreachChannel)
 		w("")
 	}
 

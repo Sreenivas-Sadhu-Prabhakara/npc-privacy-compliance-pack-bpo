@@ -570,6 +570,7 @@
         registration: byId("o-registration").value,
         headcount: num("o-headcount"),
         sensitiveSubjects: num("o-sensitive"),
+        riskyProcessing: byId("o-risk").value,
         email: byId("o-email").value,
         phone: ""
       }
@@ -608,6 +609,7 @@
     byId("o-email").value = state.org.email || "";
     byId("o-headcount").value = state.org.headcount || "";
     byId("o-sensitive").value = state.org.sensitiveSubjects || "";
+    byId("o-risk").value = state.org.riskyProcessing || "";
 
     byId("d-name").value = state.dpo.name || "";
     byId("d-position").value = state.dpo.position || "";

@@ -447,3 +447,38 @@ func TestParseAnswerAndEventKind(t *testing.T) {
 		t.Fatal("ParseEventKind accepted something it does not record")
 	}
 }
+
+// NPC Advisory No. 2026-02 (11 May 2026): the full report is due five days
+// from discovery. An incident discovered the second before keeps the tool's
+// earlier reading, five days from the notification, so old entries do not move.
+func TestFullReportClockFollowsAdvisory2026_02(t *testing.T) {
+	register := New()
+	saved, _ := register.Append(newIncident())
+	notified := func(discovered, npc string) Assessment {
+		saved.Discovered = MustParseStamp(discovered)
+		saved.Events = []Event{{RecordedAt: Now(), At: MustParseStamp(npc), Kind: EventNotifiedNPC}}
+		return register.Assess(saved, MustParseStamp(npc))
+	}
+
+	before := notified("2026-05-10T23:59:59+08:00", "2026-05-12T09:00:00+08:00")
+	if want := MustParseStamp("2026-05-17T09:00:00+08:00"); !before.FullReportDue.Equal(want) {
+		t.Errorf("last second before the advisory: due %s, want %s", before.FullReportDue, want)
+	}
+	from := notified("2026-05-11T00:00:00+08:00", "2026-05-12T09:00:00+08:00")
+	if want := MustParseStamp("2026-05-16T00:00:00+08:00"); !from.FullReportDue.Equal(want) {
+		t.Errorf("first second of the advisory: due %s, want %s", from.FullReportDue, want)
+	}
+	if !strings.Contains(from.FullReportFrom, "discovery") || !strings.Contains(from.FullReportFrom, "in writing") {
+		t.Errorf("the basis does not say discovery and written answer: %q", from.FullReportFrom)
+	}
+	for _, step := range from.Steps {
+		if step.Key == "notify-npc" && !strings.Contains(step.Text, "Data Breach Notification Management System") {
+			t.Errorf("the notify step does not name the DBNMS: %q", step.Text)
+		}
+	}
+	// 2026-05-10T16:00Z is 2026-05-11 00:00 in Manila: the switch is read in Philippine time.
+	utc := notified("2026-05-10T16:00:00Z", "2026-05-12T09:00:00+08:00")
+	if !strings.Contains(utc.FullReportFrom, "discovery") {
+		t.Errorf("a UTC stamp at Manila midnight was not under the advisory: %q", utc.FullReportFrom)
+	}
+}

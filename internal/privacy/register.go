@@ -27,6 +27,11 @@ type Org struct {
 	// per-activity figures would count the same person twice — so it is the
 	// owner's figure and the records are shown beside it as a cross-check.
 	SensitiveSubjects int `json:"sensitiveSubjects"`
+	// RiskyProcessing is the owner's answer to the third registration
+	// criterion of NPC Circular No. 2022-04, s. 5: is any processing likely to
+	// pose a risk to the rights and freedoms of data subjects? "yes", "no",
+	// "unsure", or "" when not answered (every file saved before 29 Dec 2026).
+	RiskyProcessing string `json:"riskyProcessing"`
 	// Email and Phone are the general contact, not the DPO's.
 	Email string `json:"email"`
 	Phone string `json:"phone"`
@@ -170,6 +175,11 @@ func (r *Register) Normalise() {
 	}
 	if r.Org.SensitiveSubjects < 0 {
 		r.Org.SensitiveSubjects = 0
+	}
+	switch r.Org.RiskyProcessing {
+	case "", "yes", "no", "unsure":
+	default:
+		r.Org.RiskyProcessing = "" // an unknown answer is no answer, never a "no"
 	}
 
 	r.DPO.Name = trimTo(r.DPO.Name, MaxShortLen)

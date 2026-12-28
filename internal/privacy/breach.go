@@ -208,8 +208,10 @@ type Assessment struct {
 	// Overdue is true once the deadline has passed with no notification
 	// recorded.
 	Overdue bool `json:"overdue"`
-	// FullReportDue is five days from the notification where one is recorded,
-	// and from the date of knowledge until then.
+	// FullReportDue is five days from discovery for an incident discovered on
+	// or after FullReportFromDiscoverySince (NPC Advisory No. 2026-02). For an
+	// earlier incident it keeps the tool's earlier reading: five days from the
+	// notification where one is recorded, and from knowledge until then.
 	FullReportDue  Stamp  `json:"fullReportDue"`
 	FullReportFrom string `json:"fullReportFrom"`
 
@@ -331,10 +333,12 @@ func (r *Register) Assess(incident Incident, asOf Stamp) Assessment {
 	out.Overdue = !incident.Discovered.Zero() && out.Verdict != "not-required" &&
 		asOf.After(out.Deadline) && !(npcDone && subjectsDone)
 
-	// The full report runs five days from the notification. Until there is a
-	// notification the tool shows it from the date of knowledge, which is the
-	// earliest it could possibly fall due, and says which it is using.
+	// The full report: five days from discovery since NPC Advisory No.
+	// 2026-02; an older incident keeps the reading it was recorded under.
 	switch {
+	case !incident.Discovered.Zero() && !incident.Discovered.Time().Before(FullReportFromDiscoverySince):
+		out.FullReportDue = incident.Discovered.AddDays(BreachFullReportDays)
+		out.FullReportFrom = "five days from the discovery of the breach (NPC Advisory No. 2026-02). A request to the Commission for an exemption, postponement, alternative notification or more time does not stop this clock unless the Commission acts on it in writing; check NPC Circular 16-03 as well"
 	case npcDone:
 		out.FullReportDue = npcAt.AddDays(BreachFullReportDays)
 		out.FullReportFrom = "five days from the notification recorded on " + npcAt.Day()
@@ -366,8 +370,8 @@ func (r *Register) Assess(incident Incident, asOf Stamp) Assessment {
 		},
 		{
 			Key:  "notify-npc",
-			Text: "Notify the National Privacy Commission, on the information available, even if the full extent of the breach is not yet known.",
-			Cite: "IRR of RA 10173, Rule IX, s. 38; NPC Circular 16-03",
+			Text: "Notify the National Privacy Commission through " + BreachChannel + ", on the information available, even if the full extent of the breach is not yet known. If you ask the Commission for an exemption, a postponement, another way of notifying or more time, keep to every deadline until it answers in writing: its silence is not approval. Do not ask for an exemption together with a postponement or with alternative notification for the same breach; conflicting requests may all be refused.",
+			Cite: "IRR of RA 10173, Rule IX, s. 38; NPC Circular 16-03; NPC Advisory No. 2026-02",
 			Done: npcDone, At: npcAt, Due: out.Deadline,
 		},
 		{
@@ -378,8 +382,8 @@ func (r *Register) Assess(incident Incident, asOf Stamp) Assessment {
 		},
 		{
 			Key:  "full-report",
-			Text: "Submit the full report. The Commission may allow more time; ask rather than assume.",
-			Cite: "NPC Circular 16-03",
+			Text: "Submit the full report through " + BreachChannel + ". The Commission may allow more time, but only its written answer does: a pending request does not stop the clock.",
+			Cite: "NPC Circular 16-03; NPC Advisory No. 2026-02",
 			Done: fullDone, At: fullAt, Due: out.FullReportDue,
 		},
 		{

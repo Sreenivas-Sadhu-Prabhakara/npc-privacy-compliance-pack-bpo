@@ -11,6 +11,7 @@ func TestTriageOnHeadcount(t *testing.T) {
 	register := New()
 	register.Org.Headcount = 249
 	register.Org.SensitiveSubjects = 10
+	register.Org.RiskyProcessing = "no"
 	if got := register.Triage(Now()); got.Verdict != "not-required-on-these-criteria" {
 		t.Fatalf("249 employees gave %q", got.Verdict)
 	}
@@ -33,6 +34,7 @@ func TestTriageOnSensitiveSubjects(t *testing.T) {
 	register := New()
 	register.Org.Headcount = 30
 	register.Org.SensitiveSubjects = 999
+	register.Org.RiskyProcessing = "no"
 	if got := register.Triage(Now()); got.Verdict != "not-required-on-these-criteria" {
 		t.Fatalf("999 individuals gave %q", got.Verdict)
 	}
@@ -76,6 +78,10 @@ func TestTriageSaysSoWhenItCannotAnswer(t *testing.T) {
 		t.Fatalf("a pack with no organisation-wide sensitive count gave %q, want unknown", got.Verdict)
 	}
 	register.Org.SensitiveSubjects = 60
+	if got := register.Triage(Now()); got.Verdict != "unknown" {
+		t.Fatalf("with the risk criterion unanswered the triage said %q, want unknown", got.Verdict)
+	}
+	register.Org.RiskyProcessing = "no"
 	if got := register.Triage(Now()); got.Verdict != "not-required-on-these-criteria" {
 		t.Fatalf("with both figures given the triage said %q", got.Verdict)
 	}
@@ -86,6 +92,7 @@ func TestTriageSaysSoWhenItCannotAnswer(t *testing.T) {
 func TestTriageTreatsNoSensitiveProcessingAsAnswered(t *testing.T) {
 	register := New()
 	register.Org.Headcount = 15
+	register.Org.RiskyProcessing = "no"
 	activity := payroll()
 	activity.Categories = []Category{{Label: "Name"}, {Label: "Contact number"}}
 	activity.Basis = Sec12Contract
@@ -107,6 +114,14 @@ func TestTriageCallsOutAStatusThatDoesNotMatch(t *testing.T) {
 		t.Fatalf("a sworn declaration against a mandatory duty was not called out: %q", note)
 	}
 
+	// A declaration filed while the risk criterion is unanswered is questioned.
+	register.Org.Headcount = 20
+	register.Org.SensitiveSubjects = 5
+	if !strings.Contains(register.Triage(Now()).StatusNote, "including the risk criterion") {
+		t.Fatal("a sworn declaration with the risk criterion open was not questioned")
+	}
+	register.Org.Headcount = 400
+
 	register.Settings.RegistrationStatus = "none"
 	if !strings.Contains(register.Triage(Now()).StatusNote, "something is owed") {
 		t.Fatal("nothing filed against a mandatory duty was not called out")
@@ -115,9 +130,44 @@ func TestTriageCallsOutAStatusThatDoesNotMatch(t *testing.T) {
 	// Voluntary registration below the threshold is not an inconsistency.
 	register.Org.Headcount = 10
 	register.Org.SensitiveSubjects = 5
+	register.Org.RiskyProcessing = "no"
 	register.Settings.RegistrationStatus = "registered"
 	if !strings.Contains(register.Triage(Now()).StatusNote, "Voluntary registration") {
 		t.Fatal("voluntary registration below the thresholds was not recognised as fine")
+	}
+}
+
+// NPC Circular No. 2022-04, s. 5: processing likely to pose a risk to the
+// rights and freedoms of data subjects makes registration mandatory whatever
+// the headcount. A twenty-person BPO below both thresholds must not be told
+// to file the sworn declaration of exemption until that is answered no.
+func TestTriageOnRiskToRightsAndFreedoms(t *testing.T) {
+	register := New()
+	register.Org.Headcount = 20
+	register.Org.SensitiveSubjects = 50
+
+	cases := []struct {
+		answer, verdict, advice string
+	}{
+		{"", "unknown", "Answer the risk question"},
+		{"unsure", "unknown", "Register, or ask the National Privacy Commission"},
+		{"yes", "required", "NPC Registration System"},
+		{"no", "not-required-on-these-criteria", "Sworn Declaration and Undertaking for Exemption"},
+		{"perhaps", "unknown", "Answer the risk question"}, // an unknown value is no answer, never a no
+	}
+	for _, c := range cases {
+		register.Org.RiskyProcessing = c.answer
+		register.Normalise()
+		triage := register.Triage(Now())
+		if triage.Verdict != c.verdict || !strings.Contains(triage.Advice, c.advice) {
+			t.Errorf("answer %q: verdict %q advice %q", c.answer, triage.Verdict, triage.Advice)
+		}
+		if strings.Contains(triage.Advice, "removes the registration duty") {
+			t.Errorf("answer %q: the advice still says being below the thresholds removes the duty", c.answer)
+		}
+		if c.verdict != "not-required-on-these-criteria" && strings.Contains(triage.Advice, "must instead file the Sworn Declaration") {
+			t.Errorf("answer %q: the sworn declaration was suggested with the risk criterion open", c.answer)
+		}
 	}
 }
 

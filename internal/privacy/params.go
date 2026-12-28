@@ -9,6 +9,8 @@
 // government system.
 package privacy
 
+import "time"
+
 // Every figure this tool uses lives in this file. Each one carries the
 // instrument it comes from, or says plainly that it is the owner's own
 // parameter to set. Nothing here is invented: where the Data Privacy Act, its
@@ -48,6 +50,50 @@ const BreachFullReportDays = 5
 //
 // Source: NPC Circular 16-03.
 const BreachNoDelaySubjects = 100
+
+// phTime is Philippine Standard Time (UTC+8, no daylight saving), in which
+// the Commission's effective dates are read.
+var phTime = time.FixedZone("PHT", 8*60*60)
+
+// FullReportFromDiscoverySince is when the tool starts counting the five days
+// for the full breach report from DISCOVERY of the breach rather than from the
+// notification. NPC Advisory No. 2026-02 (Clarification on the Submission of
+// Personal Data Breach Notification through the Data Breach Notification
+// Management System; issued 11 May 2026, published 18 May 2026) says the full
+// report is due "within five (5) days from the discovery of breach", and that a
+// request for exemption, postponement, alternative notification or extension
+// suspends nothing unless the Commission acts on it in writing. Source:
+// https://www.divinalaw.com/wp-content/uploads/2026/09/NPC-03-NPC-Advisory-No.-2026-02.pdf
+// (read 29 Dec 2026; the official copy at privacy.gov.ph refused to open).
+// Incidents discovered earlier keep the tool's earlier reading of Circular
+// 16-03 (five days from the notification), so old entries do not change.
+var FullReportFromDiscoverySince = time.Date(2026, time.May, 11, 0, 0, 0, 0, phTime)
+
+// BreachChannel is the Commission's channel for breach notifications and full
+// reports, as named in NPC Advisory No. 2026-02 (same source).
+const BreachChannel = "the NPC's Data Breach Notification Management System (DBNMS)"
+
+// PIACircularFrom is when NPC Circular No. 2026-01 (privacy impact
+// assessments) took effect, replacing NPC Advisory No. 2017-03 — issued
+// 24 November 2026, effective 12 December 2026, with 120 calendar days to
+// comply, to PIAComplyBy. Source: Baker McKenzie client alert,
+// https://www.bakermckenzie.com/en/insights/philippines-npc-guidelines-on-privacy-impact-assessments-updated
+// (read only as search extracts on 22 Dec 2026; the circular itself was not
+// opened — check it). The circular lists when an assessment is mandatory;
+// this tool encodes no such list and decides no system either way.
+var PIACircularFrom = time.Date(2026, time.December, 12, 0, 0, 0, 0, phTime)
+
+// PIAComplyBy is the end of the circular's 120-day compliance window.
+const PIAComplyBy = "11 April 2027"
+
+// PIAInstrument names the instrument governing privacy impact assessments on
+// a given day.
+func PIAInstrument(asOf Stamp) string {
+	if asOf.Time().Before(PIACircularFrom) {
+		return "NPC Advisory No. 2017-03"
+	}
+	return "NPC Circular No. 2026-01"
+}
 
 // ---------- registration with the Commission ----------
 //

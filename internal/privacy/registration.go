@@ -77,10 +77,30 @@ func (r *Register) Triage(asOf Stamp) Triage {
 		automated.Text = "No record of processing is marked as involving automated decision-making or profiling."
 	}
 
-	out.Triggers = []Trigger{headcount, sensitive, automated}
+	// NPC Circular No. 2022-04, s. 5 (c): processing likely to pose a risk to
+	// the rights and freedoms of data subjects, whatever the headcount. The
+	// tool cannot judge it, so it asks, and treats "not sure" as unanswered.
+	risk := Trigger{
+		Key:   "risk",
+		Known: r.Org.RiskyProcessing == "yes" || r.Org.RiskyProcessing == "no",
+		Met:   r.Org.RiskyProcessing == "yes",
+		Cite:  "NPC Circular No. 2022-04, s. 5",
+	}
+	switch r.Org.RiskyProcessing {
+	case "yes":
+		risk.Text = "You have answered that the organisation processes personal data likely to pose a risk to the rights and freedoms of data subjects. That criterion applies whatever the headcount."
+	case "no":
+		risk.Text = "You have answered that the organisation's processing is not likely to pose a risk to the rights and freedoms of data subjects. That is your judgement, not the tool's; read the circular's wording before you rely on it."
+	case "unsure":
+		risk.Text = "You are not sure whether the organisation's processing is likely to pose a risk to the rights and freedoms of data subjects. That criterion applies whatever the headcount."
+	default:
+		risk.Text = "Not answered yet: is any of the organisation's processing likely to pose a risk to the rights and freedoms of data subjects? That criterion applies whatever the headcount."
+	}
+
+	out.Triggers = []Trigger{headcount, sensitive, risk, automated}
 
 	switch {
-	case headcount.Met || sensitive.Met || automated.Met:
+	case headcount.Met || sensitive.Met || risk.Met || automated.Met:
 		out.Verdict = "required"
 		out.Headline = "On the figures you have given, registration with the National Privacy Commission appears to be mandatory."
 		out.Advice = "Register the data processing systems and the Data Protection Officer through the NPC Registration System, the Commission's online platform — since 3 February 2023 the Commission does not accept registration through other channels. A newly implemented data processing system is to be registered within " + fmt.Sprint(NewSystemRegistrationDays) + " days of the date it starts operating."
@@ -88,10 +108,18 @@ func (r *Register) Triage(asOf Stamp) Triage {
 		out.Verdict = "unknown"
 		out.Headline = "The tool cannot answer yet: one of the two figures the criteria are counted on is missing."
 		out.Advice = "Fill in the headcount and the number of individuals whose sensitive personal information you process. Both are counted across the organisation, not per activity, and the tool will not guess either of them."
+	case r.Org.RiskyProcessing == "unsure":
+		out.Verdict = "unknown"
+		out.Headline = "The tool cannot answer: you are not sure whether your processing is likely to pose a risk to the rights and freedoms of data subjects."
+		out.Advice = "That criterion in NPC Circular No. 2022-04, s. 5 applies whatever the headcount, and this tool cannot judge it for you. Register, or ask the National Privacy Commission. Do not file the sworn declaration of exemption while this is open."
+	case !risk.Known:
+		out.Verdict = "unknown"
+		out.Headline = "The tool cannot answer yet: the third criterion, processing likely to pose a risk to the rights and freedoms of data subjects, is not answered."
+		out.Advice = "Answer the risk question under Data & settings. NPC Circular No. 2022-04, s. 5 makes registration mandatory on that criterion whatever the headcount, so being below 250 persons and 1,000 individuals is not enough on its own."
 	default:
 		out.Verdict = "not-required-on-these-criteria"
 		out.Headline = "On the figures you have given, none of the criteria this tool checks is met."
-		out.Advice = "A personal information controller or processor that is not covered by mandatory registration files a sworn declaration with the Commission instead — Annex 1 of NPC Circular No. 2022-04 — and may register voluntarily. Being below the thresholds removes the registration duty and nothing else: the Data Protection Officer, the records of processing, the security measures and the breach duties all still apply."
+		out.Advice = "A personal information controller or processor that meets none of the criteria in NPC Circular No. 2022-04, s. 5 must instead file the Sworn Declaration and Undertaking for Exemption (Annex 1 of the circular) — that filing is itself required — and may register voluntarily. The Data Protection Officer, the records of processing, the security measures and the breach duties all still apply."
 	}
 
 	switch r.Settings.RegistrationStatus {
@@ -104,6 +132,9 @@ func (r *Register) Triage(asOf Stamp) Triage {
 		out.StatusNote = "You have recorded that a sworn declaration has been filed."
 		if out.Verdict == "required" {
 			out.StatusNote += " That does not meet a mandatory registration duty: the sworn declaration is for a controller or processor that is not covered by one."
+		}
+		if out.Verdict == "unknown" {
+			out.StatusNote += " Until every criterion is answered, including the risk criterion, the tool cannot say the declaration was the right filing; if any criterion applies, it does not meet the registration duty."
 		}
 	case "none":
 		out.StatusNote = "You have recorded that nothing has been filed with the Commission."
@@ -150,15 +181,17 @@ var registrationItems = []Item{
 	{Key: "reg-inventory", Basis: "practice",
 		Text: "Write down every data processing system you run, under the names you use internally. The records of processing in this tool are that inventory; the registration asks for the systems, so the inventory has to exist first."},
 	{Key: "reg-count-head", Basis: "guidance", Cite: "NPC Circular No. 2022-04, s. 5",
-		Text: "Count the persons the organisation employs, and keep the basis of the count. This is one of the two thresholds."},
+		Text: "Count the persons the organisation employs, and keep the basis of the count. This is one of the two numeric thresholds; the risk criterion below applies whatever the count."},
 	{Key: "reg-count-sensitive", Basis: "guidance", Cite: "NPC Circular No. 2022-04, s. 5",
-		Text: "Count the individuals whose sensitive personal information you process, across the whole organisation and without counting the same person twice. This is the other threshold, and it is the one that catches a small BPO on a healthcare or financial account."},
+		Text: "Count the individuals whose sensitive personal information you process, across the whole organisation and without counting the same person twice. This is the other numeric threshold, and it is the one that catches a small BPO on a healthcare or financial account."},
+	{Key: "reg-risk", Basis: "guidance", Cite: "NPC Circular No. 2022-04, s. 5",
+		Text: "Decide whether any of your processing is likely to pose a risk to the rights and freedoms of data subjects. That criterion makes registration mandatory whatever the headcount. If you are not sure, register or ask the Commission; do not file the sworn declaration of exemption."},
 	{Key: "reg-automated", Basis: "guidance", Cite: "NPC Circular No. 2022-04",
 		Text: "Identify any system involving automated decision-making or profiling. Such a system is registered in every case, whatever the headcount."},
 	{Key: "reg-account", Basis: "practice",
 		Text: "Create the account on the NPC Registration System. Since 3 February 2023 the Commission does not accept registration through other channels."},
 	{Key: "reg-file", Basis: "guidance", Cite: "NPC Circular No. 2022-04",
-		Text: "File the registration, or — if you are not covered by mandatory registration — the sworn declaration at Annex 1 of the circular, which is notarised."},
+		Text: "File the registration, or — only if none of the criteria applies — the Sworn Declaration and Undertaking for Exemption at Annex 1 of the circular, which is notarised. One or the other is required."},
 	{Key: "reg-new-systems", Basis: "guidance", Cite: "NPC Circular No. 2022-04",
 		Text: "Set a habit for new systems: a newly implemented data processing system is to be registered within twenty days of the date it starts operating. That window is short enough to miss while a project is still being signed off."},
 	{Key: "reg-renew", Basis: "practice",
@@ -201,8 +234,8 @@ var dpoItems = []Item{
 var manualItems = []Item{
 	{Key: "man-dpo", Basis: "guidance", Cite: "NPC five pillars of compliance",
 		Text: "Pillar one — appoint a Data Protection Officer. The DPO pack in this tool covers it."},
-	{Key: "man-pia", Basis: "guidance", Cite: "NPC Advisory No. 2017-03 (Guidelines on Privacy Impact Assessments)",
-		Text: "Pillar two — conduct a privacy impact assessment on each data processing system. This tool does not generate one: a PIA is an assessment of your own systems and risks, and a generated one would be worth nothing."},
+	{Key: "man-pia", Basis: "guidance", Cite: "NPC Circular No. 2026-01 (from 12 December 2026; replaced NPC Advisory No. 2017-03)",
+		Text: "Pillar two — privacy impact assessments. From 12 December 2026 NPC Circular No. 2026-01 governs them, replacing NPC Advisory No. 2017-03, and organisations have until " + PIAComplyBy + " to comply. The circular sets out when an assessment is mandatory: check each data processing system against its list. This tool decides neither that a system needs one nor that it is exempt, and does not generate one — a PIA is an assessment of your own systems and risks."},
 	{Key: "man-manual", Basis: "guidance", Cite: "NPC five pillars of compliance",
 		Text: "Pillar three — write the privacy manual and the privacy management programme. The generator here produces the manual's structure and fills in what your records of processing already say; the judgement in it is yours."},
 	{Key: "man-measures", Basis: "statute", Cite: "RA 10173, s. 20; NPC Circular No. 2023-06",

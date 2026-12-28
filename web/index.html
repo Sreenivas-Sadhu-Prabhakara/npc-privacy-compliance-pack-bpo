@@ -404,13 +404,22 @@
       </div>
       <div class="row2">
         <div class="field">
-          <label for="o-headcount">Persons employed <span class="hint">one of the two registration thresholds</span></label>
+          <label for="o-headcount">Persons employed <span class="hint">one of the registration criteria</span></label>
           <div class="inp"><input type="number" id="o-headcount" min="0" step="1"></div>
         </div>
         <div class="field">
           <label for="o-sensitive">Individuals whose sensitive personal information we process <span class="hint">across the organisation, without counting anybody twice — the tool will not guess this</span></label>
           <div class="inp"><input type="number" id="o-sensitive" min="0" step="1"></div>
         </div>
+      </div>
+      <div class="field">
+        <label for="o-risk">Is any of our processing likely to pose a risk to the rights and freedoms of data subjects? <span class="basis statute">NPC Circular No. 2022-04, s. 5</span> <span class="hint">the third registration criterion; it applies whatever the headcount</span></label>
+        <select id="o-risk">
+          <option value="">Not answered</option>
+          <option value="yes">Yes</option>
+          <option value="no">No</option>
+          <option value="unsure">Not sure</option>
+        </select>
       </div>
       <div class="btnrow"><button class="btn primary" type="submit">Save the organisation</button></div>
     </form>
@@ -463,7 +472,7 @@
           <div class="inp"><input type="date" id="s-manualreviewed"></div>
         </div>
         <div class="field">
-          <label for="s-piareviewed">Privacy impact assessment last reviewed <span class="hint">NPC Advisory No. 2017-03</span></label>
+          <label for="s-piareviewed">Privacy impact assessment last reviewed <span class="hint">NPC Circular No. 2026-01 from 12 Dec 2026; before that NPC Advisory No. 2017-03</span></label>
           <div class="inp"><input type="date" id="s-piareviewed"></div>
         </div>
       </div>

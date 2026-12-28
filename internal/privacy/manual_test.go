@@ -302,3 +302,24 @@ func TestBreachCSVCarriesTheClockAndTheLag(t *testing.T) {
 		t.Fatalf("the export has %d lines, want a header and one entry", len(lines))
 	}
 }
+
+// NPC Circular No. 2026-01 replaced NPC Advisory No. 2017-03 on privacy impact
+// assessments from 12 December 2026.
+func TestManualCitesThePIAInstrumentInForce(t *testing.T) {
+	register := New()
+	before := register.Manual(MustParseStamp("2026-12-11T23:59:59+08:00"))
+	if !strings.Contains(before, "NPC Advisory No. 2017-03") || strings.Contains(before, "2026-01") {
+		t.Error("a manual generated on 11 December 2026 should cite Advisory 2017-03 only")
+	}
+	from := register.Manual(MustParseStamp("2026-12-12T00:00:00+08:00"))
+	if !strings.Contains(from, "NPC Circular No. 2026-01") || !strings.Contains(from, "11 April 2027") {
+		t.Errorf("a manual generated on 12 December 2026 does not cite Circular 2026-01:\n%s", from)
+	}
+	if !strings.Contains(from, "decides neither") {
+		t.Error("the manual should say it decides no system needs or is exempt from a PIA")
+	}
+	draft := register.Notification(newIncident(), MustParseStamp("2026-12-12T00:00:00+08:00"))
+	if strings.Contains(draft, "own channels") || !strings.Contains(draft, "Data Breach Notification Management System") {
+		t.Error("the notification draft does not name the DBNMS")
+	}
+}

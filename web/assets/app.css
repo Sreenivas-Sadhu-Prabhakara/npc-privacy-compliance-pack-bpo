@@ -4,6 +4,11 @@
    Everything is built from the kit's own tokens so light and dark both work
    without a second set of colours. */
 
+/* Light theme only (the kit's dark selectors are more specific): the kit's amber is
+   too faint for the small warning text below on tinted panels. */
+:root { --warn: #92400e; }
+
+
 .tabs { margin: 18px 0; }
 .panel { margin-bottom: 22px; }
 .panel h3.sub { margin: 26px 0 6px; font-size: .98rem; }
@@ -65,7 +70,7 @@
   display: flex; gap: 10px; align-items: baseline; }
 .triggers li .mark { font-family: var(--mono); font-size: .74rem; flex: none; width: 5.5em; }
 .triggers li.met .mark { color: var(--bad); font-weight: 700; }
-.triggers li.unmet .mark { color: var(--ok); }
+.triggers li.unmet .mark { color: color-mix(in srgb, var(--ok) 70%, var(--ink)); }
 .triggers li.unsure .mark { color: var(--warn); }
 .triggers li .cite { display: block; font-size: .76rem; color: var(--ink-3); margin-top: 2px; }
 
