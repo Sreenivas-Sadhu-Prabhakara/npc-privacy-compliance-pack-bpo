@@ -700,13 +700,13 @@
 
     var steps = el("ul", "runbook");
     assessment.steps.forEach(function (step) {
-      var row = el("li", step.done ? "done" : (assessment.overdue && step.due ? "overdue" : ""));
+      var row = el("li", step.done ? (step.late ? "done late" : "done") : (step.overdue || (assessment.overdue && step.due) ? "overdue" : ""));
       row.appendChild(el("span", "tick", step.done ? "✓" : "○"));
       var body = el("span");
       body.appendChild(document.createTextNode(step.text));
       var meta = [];
-      if (step.done && step.at) meta.push("recorded " + step.at);
-      if (!step.done && step.due) meta.push("due " + step.due);
+      if (step.done && step.at) meta.push("recorded " + step.at + (step.late ? ", after it was due on " + step.due : ""));
+      if (!step.done && step.due) meta.push((step.overdue ? "past due since " : "due ") + step.due);
       if (step.cite) meta.push(step.cite);
       if (meta.length) body.appendChild(el("span", "cite", meta.join(" · ")));
       row.appendChild(body);

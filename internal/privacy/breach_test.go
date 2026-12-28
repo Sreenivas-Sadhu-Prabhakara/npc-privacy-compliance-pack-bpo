@@ -482,3 +482,41 @@ func TestFullReportClockFollowsAdvisory2026_02(t *testing.T) {
 		t.Errorf("a UTC stamp at Manila midnight was not under the advisory: %q", utc.FullReportFrom)
 	}
 }
+
+// A full report sent on the sixth day after discovery was on time under the
+// tool's earlier reading (five days from the notification) and is late under
+// Advisory 2026-02. The step must say so, not just show a tick; an unsent one
+// past its date is overdue even when both 72-hour notices went out on time.
+func TestFullReportStepSaysLateOrOverdue(t *testing.T) {
+	register := New()
+	saved, _ := register.Append(newIncident())
+	saved.Discovered = MustParseStamp("2026-12-20T14:00:00+08:00")
+	sent := []Event{
+		{RecordedAt: Now(), At: MustParseStamp("2026-12-22T09:00:00+08:00"), Kind: EventNotifiedNPC},
+		{RecordedAt: Now(), At: MustParseStamp("2026-12-22T09:30:00+08:00"), Kind: EventNotifiedSubject},
+	}
+	step := func(a Assessment) Step {
+		for _, s := range a.Steps {
+			if s.Key == "full-report" {
+				return s
+			}
+		}
+		t.Fatal("no full-report step")
+		return Step{}
+	}
+	saved.Events = sent
+	if s := step(register.Assess(saved, MustParseStamp("2026-12-25T14:00:00+08:00"))); s.Overdue {
+		t.Errorf("overdue at the due moment itself: %+v", s)
+	}
+	if s := step(register.Assess(saved, MustParseStamp("2026-12-25T14:00:01+08:00"))); !s.Overdue {
+		t.Errorf("not overdue a second past the due date: %+v", s)
+	}
+	saved.Events = append(sent, Event{RecordedAt: Now(), At: MustParseStamp("2026-12-26T10:00:00+08:00"), Kind: EventFullReport})
+	if s := step(register.Assess(saved, MustParseStamp("2026-12-29T09:00:00+08:00"))); !s.Done || !s.Late || s.Overdue {
+		t.Errorf("full report sent on day six: %+v", s)
+	}
+	saved.Events = append(sent, Event{RecordedAt: Now(), At: MustParseStamp("2026-12-25T13:59:00+08:00"), Kind: EventFullReport})
+	if s := step(register.Assess(saved, MustParseStamp("2026-12-29T09:00:00+08:00"))); s.Late {
+		t.Errorf("full report sent in time marked late: %+v", s)
+	}
+}

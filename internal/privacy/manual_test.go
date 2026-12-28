@@ -315,6 +315,9 @@ func TestManualCitesThePIAInstrumentInForce(t *testing.T) {
 	if !strings.Contains(from, "NPC Circular No. 2026-01") || !strings.Contains(from, "11 April 2027") {
 		t.Errorf("a manual generated on 12 December 2026 does not cite Circular 2026-01:\n%s", from)
 	}
+	if !strings.Contains(from, "check them against it") {
+		t.Error("the Circular 2026-01 dates rest on a law firm's alert and must be marked as such")
+	}
 	if !strings.Contains(from, "decides neither") {
 		t.Error("the manual should say it decides no system needs or is exempt from a PIA")
 	}

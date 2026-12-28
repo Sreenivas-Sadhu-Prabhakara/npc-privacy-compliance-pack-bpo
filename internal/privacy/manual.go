@@ -324,7 +324,8 @@ func (r *Register) Manual(asOf Stamp) string {
 		w("Privacy impact assessments are governed by NPC Circular No. 2026-01 from %s, replacing NPC Advisory", PIACircularFrom.Format("2 January 2006"))
 		w("No. 2017-03; organisations have until %s to comply. The circular sets out when an assessment", PIAComplyBy)
 		w("is mandatory. Check each data processing system against its list: this manual decides neither")
-		w("that a system needs one nor that it is exempt.")
+		w("that a system needs one nor that it is exempt. Both dates are from a law firm's alert, not from")
+		w("the circular itself: check them against it.")
 	}
 	w("")
 	w("This manual, and the records of processing it is generated from, are to be reviewed whenever a")

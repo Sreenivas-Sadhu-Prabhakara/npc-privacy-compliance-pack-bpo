@@ -188,6 +188,11 @@ type Step struct {
 	At Stamp `json:"at"`
 	// Due is the deadline for this step, where there is one.
 	Due Stamp `json:"due,omitempty"`
+	// Late is a step recorded after its due date; Overdue one not done and
+	// past it. Both are read against the due date shown, so a full report
+	// whose clock now runs from discovery says so rather than showing a tick.
+	Late    bool `json:"late,omitempty"`
+	Overdue bool `json:"overdue,omitempty"`
 }
 
 // Assessment is what the runbook says about one incident at a given moment.
@@ -397,6 +402,15 @@ func (r *Register) Assess(incident Incident, asOf Stamp) Assessment {
 		out.Steps[2].Text = "Notification is not mandatory on the three-condition test. Keep the assessment that reached that conclusion: it is the answer to the question of why you did not notify."
 		out.Steps[2].Due = Stamp{}
 		out.Steps[3].Due = Stamp{}
+	} else {
+		for i := range out.Steps {
+			step := &out.Steps[i]
+			if step.Due.Zero() {
+				continue
+			}
+			step.Late = step.Done && step.At.After(step.Due)
+			step.Overdue = !step.Done && asOf.After(step.Due)
+		}
 	}
 
 	// What the notification itself has to contain and the entry does not have.

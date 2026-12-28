@@ -235,7 +235,7 @@ var manualItems = []Item{
 	{Key: "man-dpo", Basis: "guidance", Cite: "NPC five pillars of compliance",
 		Text: "Pillar one — appoint a Data Protection Officer. The DPO pack in this tool covers it."},
 	{Key: "man-pia", Basis: "guidance", Cite: "NPC Circular No. 2026-01 (from 12 December 2026; replaced NPC Advisory No. 2017-03)",
-		Text: "Pillar two — privacy impact assessments. From 12 December 2026 NPC Circular No. 2026-01 governs them, replacing NPC Advisory No. 2017-03, and organisations have until " + PIAComplyBy + " to comply. The circular sets out when an assessment is mandatory: check each data processing system against its list. This tool decides neither that a system needs one nor that it is exempt, and does not generate one — a PIA is an assessment of your own systems and risks."},
+		Text: "Pillar two — privacy impact assessments. From 12 December 2026 NPC Circular No. 2026-01 governs them, replacing NPC Advisory No. 2017-03, and organisations have until " + PIAComplyBy + " to comply. The circular sets out when an assessment is mandatory: check each data processing system against its list. This tool decides neither that a system needs one nor that it is exempt, and does not generate one — a PIA is an assessment of your own systems and risks. The two dates come from a law firm's alert, not from the circular itself: check them against it."},
 	{Key: "man-manual", Basis: "guidance", Cite: "NPC five pillars of compliance",
 		Text: "Pillar three — write the privacy manual and the privacy management programme. The generator here produces the manual's structure and fills in what your records of processing already say; the judgement in it is yours."},
 	{Key: "man-measures", Basis: "statute", Cite: "RA 10173, s. 20; NPC Circular No. 2023-06",

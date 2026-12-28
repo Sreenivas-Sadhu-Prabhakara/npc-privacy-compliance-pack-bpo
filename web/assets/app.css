@@ -212,7 +212,7 @@ table.board tr.sensitive td:first-child { border-left: 3px solid var(--warn); }
 .runbook li .tick { font-family: var(--mono); font-size: .8rem; flex: none; }
 .runbook li.done { color: var(--ink-3); }
 .runbook li.done .tick { color: var(--ok); }
-.runbook li.overdue .tick { color: var(--bad); }
+.runbook li.overdue .tick, .runbook li.late .tick { color: var(--bad); }
 .runbook li .cite { display: block; font-size: .74rem; color: var(--ink-3); margin-top: 3px; font-family: var(--mono); }
 
 .events { list-style: none; padding: 0; margin: 10px 0 0; }

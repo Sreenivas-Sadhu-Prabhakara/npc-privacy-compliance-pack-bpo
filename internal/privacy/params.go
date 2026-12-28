@@ -59,12 +59,14 @@ var phTime = time.FixedZone("PHT", 8*60*60)
 // for the full breach report from DISCOVERY of the breach rather than from the
 // notification. NPC Advisory No. 2026-02 (Clarification on the Submission of
 // Personal Data Breach Notification through the Data Breach Notification
-// Management System; issued 11 May 2026, published 18 May 2026) says the full
-// report is due "within five (5) days from the discovery of breach", and that a
-// request for exemption, postponement, alternative notification or extension
-// suspends nothing unless the Commission acts on it in writing. Source:
+// Management System; issued 11 May 2026, published 18 May 2026), as summarised
+// by a law firm, has the full report due within five days "from the discovery
+// of breach", and a request for exemption, postponement, alternative
+// notification or extension suspending nothing unless the Commission acts on
+// it in writing. Source: Divina Law's summary of the advisory,
 // https://www.divinalaw.com/wp-content/uploads/2026/09/NPC-03-NPC-Advisory-No.-2026-02.pdf
-// (read 29 Dec 2026; the official copy at privacy.gov.ph refused to open).
+// (read 29 Dec 2026). The advisory itself was not read: the official copy at
+// privacy.gov.ph refused to open. Discovery is the earlier, safe start.
 // Incidents discovered earlier keep the tool's earlier reading of Circular
 // 16-03 (five days from the notification), so old entries do not change.
 var FullReportFromDiscoverySince = time.Date(2026, time.May, 11, 0, 0, 0, 0, phTime)
